@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<Container>
+  <Name>TeamSpeak 6 Server (Beta)</Name>
+  <Repository>teamspeaksystems/teamspeak6-server:latest</Repository>
+  <Registry>https://hub.docker.com/r/teamspeaksystems/teamspeak6-server</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/teamspeak/teamspeak6-server</Support>
+  <Project>https://github.com/teamspeak/teamspeak6-server</Project>
+  <Overview>TeamSpeak 6 Server (beta). Exposes 9987/udp (voice), 30033/tcp (file transfer), optional 10080/tcp (web query). Data is stored at /var/tsserver/.</Overview>
+  <Category>GameServers:Voice</Category>
+
+  <Environment>
+    <Variable>
+      <Name>TSSERVER_LICENSE_ACCEPTED</Name>
+      <Value>accept</Value>
+    </Variable>
+  </Environment>
+
+  <Data>
+    <Volume>
+      <HostDir>/mnt/user/appdata/teamspeak6</HostDir>
+      <ContainerDir>/var/tsserver/</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+  </Data>
+
+  <Port>
+    <HostPort>9987</HostPort>
+    <ContainerPort>9987</ContainerPort>
+    <Protocol>udp</Protocol>
+  </Port>
+  <Port>
+    <HostPort>30033</HostPort>
+    <ContainerPort>30033</ContainerPort>
+    <Protocol>tcp</Protocol>
+  </Port>
+  <Port>
+    <HostPort>10080</HostPort>
+    <ContainerPort>10080</ContainerPort>
+    <Protocol>tcp</Protocol>
+  </Port>
+
+  <WebUI>http://[IP]:[PORT:10080]</WebUI>
+
+  <Icon>https://raw.githubusercontent.com/teamspeak/teamspeak6-server/main/icons/teamspeak_blue.svg</Icon>
+  <TemplateURL>false</TemplateURL>
+</Container>
